@@ -70,3 +70,70 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+/* 批量重解析工作台 */
+.batch-reparse .panel {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; margin-bottom: 16px;
+}
+.batch-reparse .panel h3 { margin: 0 0 12px; font-size: 15px; }
+.batch-reparse .form-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px; margin-bottom: 12px;
+}
+.batch-reparse .form-grid label,
+.batch-reparse .segment-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.batch-reparse input,
+.batch-reparse select {
+  padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px;
+}
+.batch-reparse .segment-editor { border: 1px dashed var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.batch-reparse .segment-editor-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.batch-reparse .segment-row {
+  display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+  padding: 10px; background: #f8fafc; border-radius: 8px; margin-bottom: 8px;
+}
+.batch-reparse .segment-row input { width: 110px; }
+.batch-reparse .segment-index { font-weight: 600; font-size: 13px; min-width: 56px; }
+.batch-reparse .hint { color: var(--muted); font-size: 12px; margin: 6px 0; }
+.batch-reparse .banner { padding: 10px 12px; border-radius: 8px; font-size: 13px; }
+.batch-reparse .banner.ok { background: #ecfdf3; color: #027a48; border: 1px solid #abefc6; }
+.batch-reparse .banner.error { background: #fef3f2; color: #b42318; border: 1px solid #fda29b; }
+.batch-reparse .batch-chip,
+.batch-reparse .gap-chip,
+.batch-reparse .reason-chip {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px;
+  margin: 2px 4px 2px 0; background: #eff4ff; color: #1d4ed8;
+}
+.batch-reparse .gap-chip,
+.batch-reparse .gap-line { color: #b54708; }
+.batch-reparse .gap-chip { background: #fffaeb; }
+.batch-reparse .reason-chip { background: #f4f3ff; color: #5925dc; }
+.batch-reparse .gap-line { font-size: 12px; margin-top: 10px; }
+.batch-reparse .status-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px;
+  background: #f1f5f9; color: #334155; white-space: nowrap;
+}
+.batch-reparse tr[data-status="已确认"] .status-tag,
+.batch-reparse tr[data-status="已完成"] .status-tag { background: #ecfdf3; color: #027a48; }
+.batch-reparse tr[data-status="受另一版影响"] .status-tag,
+.batch-reparse .segment-block[data-status="受另一版影响"] .status-tag { background: #fff4ed; color: #b93815; }
+.batch-reparse tr[data-status="已暂停"] .status-tag { background: #fffaeb; color: #b54708; }
+.batch-reparse tr[data-status*="失败"] .status-tag { background: #fef3f2; color: #b42318; }
+.batch-reparse .segment-block {
+  border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 14px;
+}
+.batch-reparse .segment-block-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.batch-reparse .segment-block-head .muted { color: var(--muted); font-size: 12px; }
+.batch-reparse .expr-line { font-size: 12px; color: var(--muted); margin: 8px 0; }
+.batch-reparse .expr-line code,
+.batch-reparse code {
+  background: #f8fafc; border: 1px solid var(--border); border-radius: 4px;
+  padding: 1px 6px; font-family: 'SFMono-Regular', Consolas, monospace;
+}
+.batch-reparse table.inner { margin-top: 8px; }
+.batch-reparse .reasons { max-width: 260px; }
+.batch-reparse .link.danger { color: #b42318; }
+.batch-reparse .link:disabled { color: #94a3b8; cursor: not-allowed; }
+.batch-reparse .compare-controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.batch-reparse .compare-check { display: flex; align-items: center; gap: 6px; font-size: 13px; }

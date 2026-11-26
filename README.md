@@ -16,9 +16,14 @@
 │   └── vite.config.ts        dev server 配置（open: false）
 ├── backend/                  FastAPI（Python） 后端
 │   ├── app/routers/resource.py  通用查询/导出/登记/动作接口
+│   ├── app/routers/batch_reparse.py  批量重解析专用接口（离散段/差异追加/并排对照）
 │   ├── app/services/<key>.py    每个模块独立领域逻辑
+│   ├── app/services/batch_reparse.py  批量重解析单领域服务
 │   ├── app/services/base.py     共享服务骨架
 │   └── app/store.py          内存数据仓库与示例数据
+├── frontend/                 Vue 3 + Vite + TypeScript 前端
+│   ├── src/views/BatchReparseView.vue  批量重解析编排工作台
+│   ├── src/api/batch-reparse.ts        批量重解析接口封装
 ├── .gitignore
 └── docker-compose.yml
 ```
@@ -80,6 +85,25 @@ npm run dev
   `frontend/src/domain/<模块>.ts`，用于承载真实业务差异并维持36题位容量。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
+
+## 批量重解析编排（离散段，而非连续范围）
+
+通用重解析任务页只支持连续位点范围；`/batch_reparse_workbench` 工作台和
+`/api/batch-reparse/*` 接口支持一次提交多个互相离散的重解析段，规则如下：
+
+- 申请单逐段编辑，服务端核定每段目标模板版本、实际采用的抽取表达式与受影响批次，
+  段之间未受影响的批次保留原送达，系统不会把两个区间擦除间隔并成一个大跨度；
+  重叠段、空段、未登记版本会被拒绝。
+- 段状态分别为「未受理 / 待续做 / 已暂停 / 已确认 / 受另一版影响」，
+  未受理段可继续领办；执行中断会保留未完段现场，恢复后逐批次续做。
+- 同批同目标模板版本只认一次成功确认（幂等），确认失败的批次回到待续做可恢复；
+  重解析结果另写送达历史，已送达的原批历史值不被覆盖。
+- 迟到模板差异通过 `/api/batch-reparse/diffs/apply` 追加申请：每个受影响序号
+  各成独立离散段，原单重叠段标记「受另一版影响」；同一位置保留两份触发原因和
+  两份实际采用的表达式，实际处理版本与完成结论同步到差异台账。
+- `/api/batch-reparse/compare` 把原单与差异追加单并排对照，逐批次核对实际发布
+  版本/产物值（如序号 12 的 v2 产物 120 未发布、v3 实际发布 155），并列出仍用
+  原送达的中间间隔批次。
 
 领域：数据工程
 子方向：数据采集、爬虫与RPA
